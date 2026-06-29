@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --color-primary: #071B34;
+  --color-secondary: #00E5FF;
+  --color-accent: #7C3AED;
+  --color-background: #FFFFFF;
+  --color-text: #111827;
+
+  --color-brand-dark: #071B34;
+  --color-brand-light: #FFFFFF;
+  --color-brand-cyan: #00E5FF;
+  --color-brand-purple: #7C3AED;
+  --color-brand-gray: #F9FAFB;
+  --color-brand-border: #F3F4F6;
+
+  --font-sans: "Inter", "system-ui", "sans-serif";
+  --font-display: "Outfit", "system-ui", "sans-serif";
+
+  --shadow-apple: 0 4px 30px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.01);
+  --shadow-stripe: 0 50px 100px -20px rgba(50, 50, 93, 0.05), 0 30px 60px -30px rgba(0, 0, 0, 0.05), 0 -18px 60px -10px rgba(0, 0, 0, 0.005);
+  --shadow-glow: 0 0 20px rgba(0, 229, 255, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(7, 27, 52, 0.06);
+  box-shadow: 0 4px 20px -2px rgba(7, 27, 52, 0.03);
+}
+
+.glass-nav-dark {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.2);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.1);
+}
+
+/* Grid background mask for Stripe/Linear look */
+.grid-overlay {
+  background-image: linear-gradient(to right, rgba(7, 27, 52, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(7, 27, 52, 0.03) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 60%, transparent 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+
+/* Premium Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
